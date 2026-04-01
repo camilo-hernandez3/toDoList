@@ -1,0 +1,34 @@
+.cat-content { --background: #f4f5f8; }
+
+.cat-list { background: transparent; padding: 8px 8px 32px; }
+
+.cat-slide { margin-bottom: 8px; border-radius: 14px; overflow: hidden; }
+
+.cat-item {
+  --background: #ffffff;
+  --border-radius: 14px;
+  --padding-start: 12px;
+  --min-height: 64px;
+  box-shadow: 0 1px 8px rgba(0,0,0,.06);
+}
+
+.cat-icon {
+  width: 42px; height: 42px; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+
+.cat-name { font-size: 16px; font-weight: 600; }
+
+.color-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%; margin-right: 4px;
+}
+
+.empty {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 64px 32px; text-align: center;
+  .empty-emoji { font-size: 60px; margin-bottom: 14px; }
+  h3 { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
+  p  { color: var(--ion-color-medium); margin: 0 0 20px; font-size: 14px; }
+}

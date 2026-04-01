@@ -1,0 +1,136 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      <span class="header-title">
+        <ion-icon name="list-outline"></ion-icon>
+        Mis Tareas
+      </span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/categories" fill="clear" title="Gestionar categorías">
+        <ion-icon name="folder-outline" slot="icon-only" style="color:white"></ion-icon>
+      </ion-button>
+      <ion-button routerLink="/settings" fill="clear" title="Gestionar categorías">
+        <ion-icon name="folder-outline" slot="icon-only" style="color:white"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-content">
+
+  <!-- ── Stats card (flag: statsEnabled) ── -->
+  <ion-card class="stats-card" *ngIf="flags?.statsEnabled && stats.total > 0">
+    <ion-card-content>
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-val">{{ stats.total }}</span>
+          <span class="stat-lbl">Total</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-val success">{{ stats.done }}</span>
+          <span class="stat-lbl">Listas</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-val warning">{{ stats.pending }}</span>
+          <span class="stat-lbl">Pendientes</span>
+        </div>
+        <div class="stat-item">
+          <div class="pct-circle">
+            <span>{{ stats.pct }}%</span>
+          </div>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- ── Category chips ── -->
+  <div class="chips-scroll" *ngIf="categories.length > 0">
+    <ion-chip
+      [outline]="selectedCat !== null"
+      color="primary"
+      [class.chip-sel]="selectedCat === null"
+      (click)="toggleCat('')">
+      Todas
+    </ion-chip>
+    <ion-chip
+      *ngFor="let cat of categories"
+      [outline]="selectedCat !== cat.id"
+      [class.chip-sel]="selectedCat === cat.id"
+      [style.--background]="selectedCat === cat.id ? cat.color : 'transparent'"
+      [style.--color]="selectedCat === cat.id ? '#fff' : cat.color"
+      [style.border]="'2px solid ' + cat.color"
+      (click)="toggleCat(cat.id)">
+      <ion-icon [name]="cat.icon + '-outline'" style="margin-right:4px;font-size:14px"></ion-icon>
+      {{ cat.name }}
+    </ion-chip>
+  </div>
+
+  <!-- ── Status filter ── -->
+  <ion-segment [(ngModel)]="filter" class="seg">
+    <ion-segment-button value="all">Todas</ion-segment-button>
+    <ion-segment-button value="pending">Pendientes</ion-segment-button>
+    <ion-segment-button value="done">Completadas</ion-segment-button>
+  </ion-segment>
+
+  <!-- ── Empty ── -->
+  <div class="empty" *ngIf="filtered.length === 0">
+    <div class="empty-emoji">📋</div>
+    <h3>Sin tareas</h3>
+    <p>Pulsa el botón <strong>+</strong> para crear una</p>
+  </div>
+
+  <!-- ── Task list ── -->
+  <ion-list lines="none" class="task-list" *ngIf="filtered.length > 0">
+    <ion-item-sliding *ngFor="let task of filtered; trackBy:trackById" class="task-slide">
+
+      <ion-item class="task-item" [class.is-done]="task.completed" detail="false">
+        <ion-checkbox
+          slot="start"
+          [checked]="task.completed"
+          (ionChange)="toggle(task)"
+          [style.--checkbox-background-checked]="catFor(task)?.color || 'var(--ion-color-primary)'">
+        </ion-checkbox>
+
+        <ion-label class="task-lbl">
+          <h2 [class.striked]="task.completed">{{ task.title }}</h2>
+          <div class="meta">
+            <ion-chip *ngIf="catFor(task) as cat" class="mini-chip"
+              [style.--background]="cat.color + '22'"
+              [style.--color]="cat.color">
+              <ion-icon [name]="cat.icon + '-outline'" style="font-size:11px;margin-right:2px"></ion-icon>
+              {{ cat.name }}
+            </ion-chip>
+            <ion-icon
+              *ngIf="flags?.priorityEnabled && task.priority"
+              [name]="priorityIcon(task.priority)"
+              [style.color]="priorityColor(task.priority)"
+              style="font-size:15px">
+            </ion-icon>
+            <ion-note *ngIf="flags?.dueDateEnabled && task.dueDate" class="due-note">
+              {{ task.dueDate }}
+            </ion-note>
+          </div>
+        </ion-label>
+
+        <ion-button fill="clear" slot="end" (click)="openEdit(task)" class="edit-btn">
+          <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="confirmDelete(task)">
+          <ion-icon name="trash-outline" slot="top"></ion-icon>
+          Eliminar
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button color="primary" (click)="openNew()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

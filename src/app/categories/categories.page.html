@@ -1,0 +1,50 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Atrás"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Categorías</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openNew()" fill="clear">
+        <ion-icon name="add-outline" slot="icon-only" style="color:white"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="cat-content">
+
+  <div class="empty" *ngIf="categories.length === 0">
+    <div class="empty-emoji">📁</div>
+    <h3>Sin categorías</h3>
+    <p>Crea categorías para organizar tus tareas</p>
+    <ion-button (click)="openNew()" shape="round" color="primary">
+      <ion-icon name="add-outline" slot="start"></ion-icon>
+      Crear categoría
+    </ion-button>
+  </div>
+
+  <ion-list lines="none" class="cat-list" *ngIf="categories.length > 0">
+    <ion-item-sliding *ngFor="let cat of categories" class="cat-slide">
+      <ion-item class="cat-item" detail="false">
+        <div class="cat-icon" [style.background]="cat.color + '22'" slot="start">
+          <ion-icon [name]="cat.icon + '-outline'" [style.color]="cat.color"></ion-icon>
+        </div>
+        <ion-label>
+          <h2 class="cat-name">{{ cat.name }}</h2>
+        </ion-label>
+        <div class="color-dot" [style.background]="cat.color" slot="end"></div>
+        <ion-button fill="clear" (click)="openEdit(cat)" slot="end">
+          <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-item>
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="confirmDelete(cat)">
+          <ion-icon name="trash-outline" slot="top"></ion-icon>
+          Eliminar
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+</ion-content>

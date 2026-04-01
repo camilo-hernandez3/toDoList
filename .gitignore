@@ -1,0 +1,29 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build output
+www/
+dist/
+
+# Capacitor
+android/
+ios/
+.angular/
+
+# Environment files (never commit real keys)
+src/environments/environment.prod.ts
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Cordova
+plugins/

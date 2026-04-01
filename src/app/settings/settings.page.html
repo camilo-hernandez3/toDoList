@@ -1,0 +1,60 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Atrás"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Feature Flags</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="settings-content">
+
+  <!-- Firebase Remote Config Info Card -->
+  <ion-card class="info-card">
+    <ion-card-header>
+      <ion-card-title class="card-title">
+        <ion-icon name="flash-outline" style="color: #F9A825; margin-right: 8px;"></ion-icon>
+        Firebase Remote Config
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p class="info-text">
+        Esta pantalla simula el comportamiento de <strong>Firebase Remote Config</strong>.
+        En producción, estos toggles serían controlados remotamente desde la consola de Firebase,
+        permitiendo activar/desactivar funcionalidades sin publicar una nueva versión de la app.
+      </p>
+      <ion-chip color="success" class="status-chip">
+        <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+        Remote Config Inicializado
+      </ion-chip>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Feature Flags List -->
+  <div class="section-title">Funcionalidades controladas</div>
+
+  <ion-list lines="none" class="flags-list" *ngIf="flags">
+    <ion-item
+      *ngFor="let key of flagKeys"
+      class="flag-item"
+      detail="false">
+      <ion-label class="flag-label">
+        <h3>{{ flagMeta[key]?.label }}</h3>
+        <p>{{ flagMeta[key]?.description }}</p>
+      </ion-label>
+      <ion-toggle
+        slot="end"
+        [checked]="!!flags[key]"
+        (ionChange)="toggle(key)"
+        color="primary">
+      </ion-toggle>
+    </ion-item>
+  </ion-list>
+
+  <!-- Usage Note -->
+  <div class="usage-note">
+    <ion-icon name="information-circle-outline"></ion-icon>
+    <p>Activa o desactiva cada flag y regresa a la pantalla principal para ver los cambios en tiempo real.</p>
+  </div>
+
+</ion-content>
